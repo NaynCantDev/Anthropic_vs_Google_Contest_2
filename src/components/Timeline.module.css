@@ -1,0 +1,199 @@
+.timeline {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.meta {
+  margin-left: auto;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.hiddenNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  font-size: 11.5px;
+  color: var(--cursor);
+  background: var(--cursor-soft);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.columns,
+.row {
+  display: grid;
+  grid-template-columns: 58px 96px minmax(84px, 1fr) minmax(80px, 0.9fr) minmax(130px, 1.2fr) minmax(150px, 1.1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.columns {
+  height: 28px;
+  font-size: 10.5px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--border);
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+}
+.list:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.row {
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  cursor: pointer;
+  font-size: 12.5px;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    opacity var(--dur) var(--ease);
+}
+.row > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row:hover {
+  background: var(--bg-hover);
+}
+
+.future {
+  opacity: 0.62;
+}
+.future:hover {
+  opacity: 0.9;
+}
+
+.current {
+  background: var(--cursor-soft);
+  border-left-color: var(--cursor);
+  opacity: 1;
+}
+
+.selected {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.current.selected {
+  background: linear-gradient(90deg, var(--cursor-soft), var(--accent-soft));
+}
+
+.disabled .id,
+.disabled .type {
+  text-decoration: line-through;
+  text-decoration-color: var(--text-faint);
+}
+
+.index {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+.cursorIcon {
+  color: var(--cursor);
+  flex: none;
+}
+
+.time {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.edited {
+  color: var(--warning);
+  flex: none;
+}
+
+.entity {
+  color: var(--text-muted);
+}
+
+.type {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.type[data-type='ORDER_CREATED'] { color: #7aa2ff; }
+.type[data-type='PAYMENT_AUTHORIZED'] { color: #4fd1c5; }
+.type[data-type='PAYMENT_FAILED'] { color: #ff8a65; }
+.type[data-type='ORDER_PACKED'] { color: #b39ddb; }
+.type[data-type='ORDER_SHIPPED'] { color: #81c784; }
+.type[data-type='ORDER_CANCELLED'] { color: #f48fb1; }
+.type[data-type='REFUND_ISSUED'] { color: #ffd54f; }
+.type[data-type='NOTE_ADDED'] { color: var(--text-muted); }
+:global([data-theme='light']) .type[data-type='ORDER_CREATED'] { color: #2f55c9; }
+:global([data-theme='light']) .type[data-type='PAYMENT_AUTHORIZED'] { color: #0b7a72; }
+:global([data-theme='light']) .type[data-type='PAYMENT_FAILED'] { color: #c2410c; }
+:global([data-theme='light']) .type[data-type='ORDER_PACKED'] { color: #6d3fb5; }
+:global([data-theme='light']) .type[data-type='ORDER_SHIPPED'] { color: #2e7d32; }
+:global([data-theme='light']) .type[data-type='ORDER_CANCELLED'] { color: #be185d; }
+:global([data-theme='light']) .type[data-type='REFUND_ISSUED'] { color: #8a6100; }
+
+.outcome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sev {
+  display: inline-flex;
+}
+
+.noMatch {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+/* Narrow timelines (e.g. 768px viewports): drop the entity column and shrink
+   outcome badges to icons while keeping their text for screen readers. */
+@container (max-width: 640px) {
+  .columns,
+  .row {
+    grid-template-columns: 48px 84px minmax(70px, 1fr) minmax(118px, 1.2fr) minmax(64px, auto);
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .columns > span:nth-child(4),
+  .row > .entity {
+    display: none;
+  }
+  .outcome :global(.badge-label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}

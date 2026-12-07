@@ -1,0 +1,155 @@
+:root,
+:root[data-theme='dark'] {
+  --bg: #0b0e14;
+  --bg-elev: #11151d;
+  --bg-panel: #141923;
+  --bg-hover: #1b2230;
+  --bg-active: #1f2a3c;
+  --bg-input: #0e121a;
+  --border: #232b3a;
+  --border-strong: #2f3a4e;
+  --text: #dce3ee;
+  --text-muted: #8b97ab;
+  --text-faint: #5d687c;
+  --accent: #4fd1c5;
+  --accent-strong: #2bb3a7;
+  --accent-soft: rgba(79, 209, 197, 0.14);
+  --cursor: #7c9cff;
+  --cursor-soft: rgba(124, 156, 255, 0.16);
+  --error: #ff6b7a;
+  --error-soft: rgba(255, 107, 122, 0.14);
+  --warning: #f5b94a;
+  --warning-soft: rgba(245, 185, 74, 0.14);
+  --info: #6cb6ff;
+  --info-soft: rgba(108, 182, 255, 0.14);
+  --success: #5ad48a;
+  --success-soft: rgba(90, 212, 138, 0.14);
+  --disabled: #7d8799;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f4f6fa;
+  --bg-elev: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-hover: #eef2f8;
+  --bg-active: #e3ebf8;
+  --bg-input: #f8fafc;
+  --border: #dde3ec;
+  --border-strong: #c5cfdd;
+  --text: #1a2230;
+  --text-muted: #556275;
+  --text-faint: #8995a8;
+  --accent: #0f8f86;
+  --accent-strong: #0b756e;
+  --accent-soft: rgba(15, 143, 134, 0.1);
+  --cursor: #3c5ccf;
+  --cursor-soft: rgba(60, 92, 207, 0.1);
+  --error: #c9273a;
+  --error-soft: rgba(201, 39, 58, 0.09);
+  --warning: #a86a00;
+  --warning-soft: rgba(196, 128, 0, 0.11);
+  --info: #1f6fc4;
+  --info-soft: rgba(31, 111, 196, 0.09);
+  --success: #18834a;
+  --success-soft: rgba(24, 131, 74, 0.1);
+  --disabled: #8a93a3;
+  --shadow: 0 8px 28px rgba(20, 30, 50, 0.14);
+  color-scheme: light;
+}
+
+:root {
+  --font-ui: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --radius: 8px;
+  --radius-sm: 5px;
+  --dur: 160ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --header-h: 56px;
+  --bar-h: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+code,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

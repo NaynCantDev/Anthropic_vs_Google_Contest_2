@@ -1,0 +1,157 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.clear {
+  margin-left: auto;
+  height: 24px;
+  padding: 0 6px;
+  font-size: 12px;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.search {
+  position: relative;
+}
+.searchIcon {
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+.searchInput {
+  padding-left: 28px;
+}
+
+.diagnostics {
+  flex: 1;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.groups {
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+  padding: 6px;
+}
+
+.empty {
+  margin: 10px 8px;
+  color: var(--text-muted);
+}
+
+.group + .group {
+  margin-top: 2px;
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: left;
+  transition: background-color var(--dur) var(--ease);
+}
+.groupHeader:hover {
+  background: var(--bg-hover);
+}
+
+.chevron {
+  color: var(--text-faint);
+  transition: transform var(--dur) var(--ease);
+  flex: none;
+}
+.chevronOpen {
+  transform: rotate(90deg);
+}
+
+.groupTitle {
+  flex: 1;
+}
+
+.groupCount {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-hover);
+  border-radius: 999px;
+  padding: 0 7px;
+}
+
+.items {
+  list-style: none;
+  margin: 0 0 4px;
+  padding: 0 0 0 14px;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text);
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+.item svg {
+  margin-top: 2px;
+}
+.item:hover {
+  background: var(--bg-hover);
+}
+.itemSelected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.itemStatic {
+  cursor: default;
+}
+.itemStatic:hover {
+  background: transparent;
+}
+
+.itemText {
+  overflow-wrap: anywhere;
+}
+
+.more {
+  margin: 4px 0 0 4px;
+  font-size: 12px;
+  color: var(--accent);
+}
